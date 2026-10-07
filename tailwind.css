@@ -747,6 +747,10 @@ video {
   max-height: 80vh;
 }
 
+.min-h-\[min\(100vh\2c 820px\)\] {
+  min-height: min(100vh,820px);
+}
+
 .min-h-screen {
   min-height: 100vh;
 }
