@@ -54,3 +54,7 @@ python -m http.server 8000
 ```bash
 .tools/tailwindcss.exe -i .tools/tailwind-src.css -o tailwind.css --content "./*.html"
 ```
+
+## License
+
+程式碼以 [MIT](LICENSE) 授權釋出；照片、履歷等個人內容不在授權範圍內，保留所有權利。
