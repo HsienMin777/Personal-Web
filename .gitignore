@@ -1,0 +1,11 @@
+# 本機保留、不上傳的舊素材
+_archive/
+
+# Tailwind 編譯工具（體積大，請依 README 自行下載）
+.tools/tailwindcss.exe
+
+# 系統 / 編輯器暫存
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
