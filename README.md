@@ -2,7 +2,7 @@
 
 倪咸民（Ni Hsien-Min）的個人作品集網站：機器學習、量子啟發式運算與系統實作專案。
 
-**🔗 https://personal-web-one-eosin.vercel.app**
+**https://personal-web-one-eosin.vercel.app**
 
 ## 頁面
 
