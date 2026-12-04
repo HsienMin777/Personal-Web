@@ -4,13 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Web</title>
+    <title>倪咸民 Ni Hsien-Min | Portfolio</title>
+    <meta name="description"
+        content="倪咸民（Ni Hsien-Min）的個人作品集：機器學習、量子啟發式運算與系統實作，收錄 OfferDash、Smart Text-to-SQL Agent、Multi-Agent Snake DQN 等專案。">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- 部署後請把 og:image / og:url 改成完整網址（https://...），LINE、LinkedIn 才抓得到預覽圖 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="倪咸民 Ni Hsien-Min | Portfolio">
+    <meta property="og:description"
+        content="機器學習、量子啟發式運算與系統實作專案作品集：OfferDash、Text-to-SQL Agent、Multi-Agent Snake DQN 等。">
+    <meta property="og:image" content="assets/大頭照.jpg">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap"
         rel="stylesheet">
     <link href="tailwind.css" rel="stylesheet">
     <link href="aos.css" rel="stylesheet">
+    <link href="effects.css" rel="stylesheet">
     <!-------------------------------------------------------------------------
     CSS
     ----------------------------------------------------------------------->
@@ -112,17 +124,6 @@
             opacity: 1;
         }
 
-        #modal-overlay>.glass-card {
-            transition: transform 0.25s ease, opacity 0.25s ease;
-            transform: scale(0.96);
-            opacity: 0;
-        }
-
-        #modal-overlay.modal-active>.glass-card {
-            transform: scale(1);
-            opacity: 1;
-        }
-
         .text-glow-white {
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
         }
@@ -149,16 +150,19 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: rgba(255, 255, 255, 0.4);
         }
+
     </style>
     <script>
         // 提早套用語言偏好，避免切換到英文時畫面先閃一下中文
         if (localStorage.getItem('site-lang') === 'en') {
             document.documentElement.classList.add('lang-mode-en');
+            document.documentElement.lang = 'en';
         }
     </script>
 </head>
 
 <body class="selection:bg-white/20 selection:text-white">
+
 
     <div class="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
         <div class="blob top-0 left-0"></div>
@@ -171,13 +175,14 @@
     <nav class="fixed w-full z-50 p-6">
         <div class="max-w-6xl mx-auto glass-card rounded-2xl">
             <div class="flex justify-between items-center px-6 md:px-8 py-4">
-                <div class="font-mono text-lg md:text-xl tracking-widest text-white">Personal Web</div>
+                <div class="font-mono text-lg md:text-xl tracking-widest text-white">NI HSIEN-MIN</div>
                 <div class="hidden md:flex items-center space-x-10 text-sm tracking-widest font-medium font-mono text-gray-400">
                     <a href="#home" class="hover:text-white transition-colors">HOME</a>
                     <a href="about.html" class="hover:text-white transition-colors">ABOUT</a>
                     <a href="#work" class="hover:text-white transition-colors">PROJECTS</a>
                     <a href="#contact" class="hover:text-white transition-colors"
                         onclick="scrollToCenter(event, 'contact')">CONTACT</a>
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener" class="nav-resume" data-file>RESUME <span aria-hidden="true">↓</span></a>
                     <button onclick="toggleLang()" aria-label="Switch language"
                         class="lang-toggle-btn text-xs bg-white/5 hover:bg-white/15 hover:text-white transition-colors px-3 py-1.5 rounded-full">
                         <span class="lang-zh">EN</span><span class="lang-en">中文</span>
@@ -197,6 +202,7 @@
                 <a href="#work" class="hover:text-white transition-colors" onclick="toggleNav()">PROJECTS</a>
                 <a href="#contact" class="hover:text-white transition-colors"
                     onclick="scrollToCenter(event, 'contact'); toggleNav()">CONTACT</a>
+                <a href="assets/resume.pdf" target="_blank" rel="noopener" class="hover:text-white transition-colors" data-file>RESUME ↓</a>
             </div>
         </div>
     </nav>
@@ -205,9 +211,12 @@
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-20">
 
             <div class="relative group" data-aos="fade-right" data-aos-duration="1200">
+              <div class="avatar-float">
                 <div
                     class="absolute -inset-1 bg-white/20 rounded-full blur opacity-30 group-hover:opacity-50 transition duration-1000">
                 </div>
+                <div class="avatar-ring-dash"></div>
+                <div class="avatar-ring"></div>
 
                 <div
                     class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden glass-card">
@@ -218,12 +227,13 @@
                         class="absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-transparent h-full w-full -translate-y-full animate-[scan_3s_linear_infinite]">
                     </div>
                 </div>
+              </div>
             </div>
 
             <div class="flex-1 text-center md:text-left" data-aos="fade-left" data-aos-duration="1200">
-                <h2 class="text-gray-500 font-mono tracking-[0.3em] mb-4">SYSTEM INITIATED</h2>
+                <h2 class="text-gray-500 font-mono tracking-[0.3em] mb-4 boot-caret">SYSTEM INITIATED</h2>
                 <h1 class="font-mono text-3xl sm:text-5xl md:text-7xl mb-6 leading-tight break-words">
-                    <span class="text-white text-glow-white">NI,HSIEN-MIN</span>
+                    <span id="hero-name" data-scramble class="text-white text-glow-white">NI,HSIEN-MIN</span>
                 </h1>
 
                 <div class="mb-10 space-y-4">
@@ -237,17 +247,35 @@
 
                 <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                     <a href="#work"
-                        class="bg-white hover:bg-gray-200 text-black font-bold py-3 px-8 rounded-full transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] text-center">
+                        class="magnetic bg-white hover:bg-gray-200 text-black font-bold py-3 px-8 rounded-full transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] text-center">
                         <span class="lang-zh">查看專案</span><span class="lang-en">View Projects</span>
                     </a>
                     <a href="#contact" onclick="scrollToCenter(event, 'contact')"
-                        class="bg-white/10 hover:bg-white/20 py-3 px-8 rounded-full transition-all backdrop-blur-md text-center">
+                        class="magnetic bg-white/10 hover:bg-white/20 py-3 px-8 rounded-full transition-all backdrop-blur-md text-center">
                         <span class="lang-zh">聯絡合作</span><span class="lang-en">Get in Touch</span>
                     </a>
+                </div>
+                <div class="hero-links">
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener" class="hero-link" data-file><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span class="lang-zh">履歷 PDF</span><span class="lang-en">Resume PDF</span></a>
+                    <a href="https://github.com/YOUR_GITHUB" target="_blank" rel="noopener noreferrer" class="hero-link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a>
+                    <a href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener noreferrer" class="hero-link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>LinkedIn</a>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- 論文發表亮點 -->
+    <section class="pub-wrap px-6 max-w-6xl mx-auto">
+        <a href="about.html#publications" class="pub-banner glass-card" data-spot data-aos="fade-up">
+            <span class="pub-badge"><i></i>IEEE QCE26 · POSTER</span>
+            <span class="pub-banner-text">
+                <span class="pub-banner-k"><span class="lang-zh">碩士論文入選 IEEE 國際量子運算會議海報發表</span><span class="lang-en">Master's thesis accepted for poster presentation at IEEE Quantum Week</span></span>
+                <span class="pub-banner-t">Breaking the Curse of Dimensionality: PCA-QUBO Hybrid Photo Mosaic Solver</span>
+            </span>
+            <span class="pub-arrow" aria-hidden="true">→</span>
+        </a>
+    </section>
+
 
     <style>
         @keyframes scan {
@@ -263,11 +291,13 @@
 
     <section id="work" class="pt-16 pb-32 px-6 max-w-6xl mx-auto">
         <h3 class="font-display text-4xl mb-16 flex items-center gap-4" data-aos="fade-right">
-            <span class="w-12 h-[2px] bg-white/40"></span> <span class="lang-zh">精選專案</span><span class="lang-en">Featured Projects</span>
+            <span class="h-line w-12 h-[2px] bg-white/40"></span> <span class="lang-zh">精選專案</span><span class="lang-en">Featured Projects</span>
         </h3>
 
         <div class="glass-card rounded-3xl p-10 md:p-14 mb-16 cursor-pointer" onclick="openModal('offerdash')"
             data-aos="fade-up">
+          <div class="grid md:grid-cols-2 gap-10 items-center">
+           <div>
             <p class="text-xs font-mono text-gray-500 uppercase tracking-widest mb-4">Featured System</p>
             <h4 class="font-mono text-3xl md:text-4xl mb-3 text-white">OfferDash</h4>
             <p class="text-gray-400 mb-6 leading-[2]"><span class="lang-zh">AI 驅動的一站式求職教練平台，從履歷健檢到面試復盤，全面追蹤求職進度。</span><span class="lang-en">An AI-driven, all-in-one job-hunting coach platform — tracking your job search end to end, from resume health checks to post-interview reviews.</span></p>
@@ -278,6 +308,16 @@
                 <span
                     class="text-xs font-mono bg-white/5 text-gray-500 px-3 py-1 rounded">APScheduler</span>
             </div>
+           </div>
+
+            <div class="od-visual" aria-hidden="true">
+                <div class="od-line"><span class="od-pulse"></span></div>
+                <div class="od-node"><b>01</b><span>Resume PDF + JD</span></div>
+                <div class="od-node od-node-hl"><b>02</b><span>GPT-4o · Voice Interview</span>
+                    <i class="od-wave"><i></i><i></i><i></i><i></i><i></i></i></div>
+                <div class="od-node"><b>03</b><span>Review Report + Reminder</span></div>
+            </div>
+          </div>
         </div>
 
         <div class="grid md:grid-cols-2 gap-10">
@@ -308,7 +348,7 @@
             </div>
 
             <div class="glass-card rounded-3xl p-8 cursor-pointer group relative overflow-hidden"
-                onclick="openModal('sql-project')" data-aos="zoom-in-up" data-aos-delay="200">
+                onclick="openModal('sql-project')" data-aos="zoom-in-up" data-aos-delay="350">
 
                 <div
                     class="absolute inset-0 bg-white/0 group-hover:bg-white/[0.04] rounded-3xl transition-all duration-500">
@@ -349,7 +389,7 @@
                 </div>
 
                 <h4 class="font-display text-2xl mb-3 text-white leading-[2]">
-                    <span class="font-mono">Multi-Agent Snake DQN</span>：Hunter vs. Gatherer
+                    <span class="font-mono">Multi-Agent Snake DQN: Hunter vs. Gatherer</span>
                 </h4>
                 <p class="text-gray-400 mb-6 leading-[2]"><span class="lang-zh">基於 Pygame 與 PyTorch 打造的多智能體強化學習 (MARL) 實驗環境，探討非對稱目標下的 AI 策略演化。</span><span class="lang-en">A multi-agent reinforcement learning (MARL) sandbox built with Pygame and PyTorch, exploring AI strategy evolution under asymmetric objectives.</span></p>
 
@@ -364,7 +404,7 @@
             </div>
 
             <div class="glass-card rounded-3xl p-8 cursor-pointer group relative overflow-hidden"
-                onclick="openModal('ai-dino')" data-aos="zoom-in-up" data-aos-delay="200">
+                onclick="openModal('ai-dino')" data-aos="zoom-in-up" data-aos-delay="350">
 
                 <div
                     class="absolute inset-0 bg-white/0 group-hover:bg-white/[0.04] rounded-3xl transition-all duration-500">
@@ -396,7 +436,7 @@
     </section>
 
     <section id="contact" class="py-32 px-6 text-center">
-        <div class="glass-card max-w-4xl mx-auto rounded-[3rem] py-20 px-10" data-aos="flip-up">
+        <div class="glass-card max-w-4xl mx-auto rounded-[3rem] py-20 px-10" data-spot data-aos="flip-up">
             <h3 class="font-display text-4xl md:text-5xl mb-6"><span class="lang-zh">準備好開始合作了嗎？</span><span class="lang-en">Ready to Start a Conversation?</span></h3>
             <p class="text-gray-400 text-lg mb-12"><span class="lang-zh">無論是技術交流或專案開發，歡迎透過以下方式聯絡我！</span><span class="lang-en">Whether it's a technical discussion or a project collaboration, feel free to reach out through any of the channels below!</span></p>
 
@@ -404,24 +444,32 @@
 
                 <a href="mailto:bbei8640@gmail.com" class="group flex flex-col items-center gap-2">
                     <span class="text-xs font-mono text-gray-500 tracking-widest uppercase">Email</span>
-                    <span class="text-xl md:text-4xl font-bold text-white glow-hover transition-all break-all">
+                    <span class="text-xl md:text-4xl font-bold shimmer-text break-all">
                         bbei8640@gmail.com
                     </span>
                 </a>
 
                 <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20 mt-4">
 
-                    <div class="flex flex-col items-center gap-2">
-                        <span class="text-xs font-mono text-gray-500 tracking-widest uppercase">Phone</span>
-                        <a href="tel:+8860909770018"
-                            class="text-xl md:text-2xl font-bold text-white glow-hover transition-colors">
-                            0909-770-018
+                    <div class="flex flex-col items-center gap-2" data-todo-wrap>
+                        <span class="text-xs font-mono text-gray-500 tracking-widest uppercase">GitHub</span>
+                        <a href="https://github.com/YOUR_GITHUB" target="_blank" rel="noopener noreferrer"
+                            class="text-xl md:text-2xl font-bold text-white glow-hover transition-all">
+                            @YOUR_GITHUB
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-2" data-todo-wrap>
+                        <span class="text-xs font-mono text-gray-500 tracking-widest uppercase">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener noreferrer"
+                            class="text-xl md:text-2xl font-bold text-white glow-hover transition-all">
+                            Ni Hsien-Min
                         </a>
                     </div>
 
                     <div class="flex flex-col items-center gap-2">
                         <span class="text-xs font-mono text-gray-500 tracking-widest uppercase">Instagram</span>
-                        <a href="https://www.instagram.com/ni_x_m_0919" target="_blank"
+                        <a href="https://www.instagram.com/ni_x_m_0919" target="_blank" rel="noopener noreferrer"
                             class="text-xl md:text-2xl font-bold text-white glow-hover transition-all">
                             @ni_x_m_0919
                         </a>
@@ -433,7 +481,7 @@
     </section>
 
     <footer class="py-10 text-center text-gray-600 text-xs tracking-widest uppercase">
-        &copy; 2026 Developed with ♥ by You.
+        &copy; 2026 Ni Hsien-Min · 倪咸民
     </footer>
 
     <script src="aos.js"></script>
@@ -459,6 +507,7 @@
 
         function applyLang(lang) {
             document.documentElement.classList.toggle('lang-mode-en', lang === 'en');
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
             localStorage.setItem('site-lang', lang);
         }
 
@@ -487,8 +536,11 @@
     </script>
 
     <script>
+        let lastFocus = null;
+
         function openModal(id) {
             const modal = document.getElementById('modal-overlay');
+            lastFocus = document.activeElement;
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden'; // 防止背景滾動
 
@@ -498,25 +550,61 @@
 
             void modal.offsetWidth; // 強制重繪，確保動畫從初始狀態開始
             modal.classList.add('modal-active');
+
+            // 焦點移到關閉鈕，鍵盤使用者可直接 Enter / Esc
+            const closeBtn = target && target.querySelector('button');
+            if (closeBtn) closeBtn.focus({ preventScroll: true });
         }
 
         function closeModal() {
             const modal = document.getElementById('modal-overlay');
+            if (modal.classList.contains('hidden')) return;
             modal.classList.remove('modal-active');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = '';
 
             setTimeout(() => {
                 modal.classList.add('hidden');
             }, 250);
+
+            if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         }
 
         // 點擊背景也可關閉
-        window.onclick = function (event) {
+        window.addEventListener('click', function (event) {
+            if (event.target === document.getElementById('modal-overlay')) closeModal();
+        });
+
+        // Esc 關閉；Tab 鍵焦點鎖在彈窗內
+        document.addEventListener('keydown', function (e) {
             const modal = document.getElementById('modal-overlay');
-            if (event.target == modal) {
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') {
                 closeModal();
+            } else if (e.key === 'Tab') {
+                const items = [...modal.querySelectorAll('a[href], button')].filter(el => el.offsetParent !== null);
+                if (!items.length) return;
+                const first = items[0], last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
-        }
+        });
+
+        // 專案卡片可用鍵盤（Tab + Enter / 空白鍵）開啟
+        document.querySelectorAll('[onclick^="openModal"]').forEach(card => {
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modal-overlay');
+            if (!modal) return;
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.querySelectorAll('button[onclick="closeModal()"]').forEach(b => b.setAttribute('aria-label', 'Close'));
+        });
     </script>
 
     <!-------------------------------------------------------------------------
@@ -532,7 +620,7 @@
 
                 <div class="h-1 w-full bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
 
-                <div id="modal-panel-Remote_Controller" class="modal-panel hidden p-6 md:p-10">
+                <div id="modal-panel-Remote_Controller" class="modal-panel hidden">
     <div class="relative mb-8 pb-4 pr-12">
         <div class="flex items-center gap-3 min-w-0">
             <div class="w-3 h-3 bg-white/70 rounded-full animate-pulse shadow-[0_0_10px_rgba(255,255,255,0.5)]"></div>
@@ -540,6 +628,9 @@
         </div>
         <button onclick="closeModal()" class="absolute top-0 right-0 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-transform hover:rotate-90">✕</button>
     </div>
+
+    <div class="mp-links"><a class="mp-link" href="https://github.com/YOUR_GITHUB/remote-controller" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub<span class="mp-link-arrow" aria-hidden="true">↗</span></a></div>
+
 <!--Remote Controller-->
     <div class="mb-10 space-y-4">
         <p class="text-gray-300 text-lg leading-[2]">
@@ -612,7 +703,7 @@
 <!--SQL to Text-->
 
                 <div id="modal-panel-sql-project" class="modal-panel hidden">
-                <div class="p-6 md:p-10">
+                <div>
                     <div class="relative mb-8 pb-4 pr-12">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-3 h-3 bg-white/70 rounded-full animate-pulse shadow-[0_0_10px_rgba(255,255,255,0.5)]"></div>
@@ -621,6 +712,9 @@
                         <button onclick="closeModal()"
                             class="absolute top-0 right-0 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-transform hover:rotate-90">✕</button>
                     </div>
+
+                    <div class="mp-links"><a class="mp-link" href="https://github.com/YOUR_GITHUB/text-to-sql-agent" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub<span class="mp-link-arrow" aria-hidden="true">↗</span></a></div>
+
 
                     <div class="mb-10 space-y-4">
                         <p class="text-gray-300 text-lg leading-[2]">
@@ -708,7 +802,7 @@
                 </div>
 
 <!--AI Dual Snake-->
-                <div id="modal-panel-ai-hungrysnake" class="modal-panel hidden p-6 md:p-10">
+                <div id="modal-panel-ai-hungrysnake" class="modal-panel hidden">
                     <div class="relative mb-8 pb-4 pr-12">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-3 h-3 bg-white/70 rounded-full animate-pulse shadow-[0_0_10px_rgba(255,255,255,0.5)]">
@@ -718,6 +812,9 @@
                         <button onclick="closeModal()"
                             class="absolute top-0 right-0 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-transform hover:rotate-90">✕</button>
                     </div>
+
+                    <div class="mp-links"><a class="mp-link" href="https://github.com/YOUR_GITHUB/multi-agent-snake-dqn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub<span class="mp-link-arrow" aria-hidden="true">↗</span></a></div>
+
 
                     <div class="mb-10 space-y-4">
                         <p class="text-gray-300 text-lg leading-[2]">
@@ -832,7 +929,7 @@
                 </div>
 
 <!--AI Gesture Dino-->
-                <div id="modal-panel-ai-dino" class="modal-panel hidden p-6 md:p-10">
+                <div id="modal-panel-ai-dino" class="modal-panel hidden">
                     <div class="relative mb-8 pb-4 pr-12">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-3 h-3 bg-white/70 rounded-full animate-pulse shadow-[0_0_10px_rgba(255,255,255,0.5)]">
@@ -842,6 +939,9 @@
                         <button onclick="closeModal()"
                             class="absolute top-0 right-0 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-transform hover:rotate-90">✕</button>
                     </div>
+
+                    <div class="mp-links"><a class="mp-link" href="https://github.com/YOUR_GITHUB/hand-dinosaur" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub<span class="mp-link-arrow" aria-hidden="true">↗</span></a></div>
+
 
                     <div class="mb-10 space-y-4">
                         <p class="text-gray-300 text-lg leading-[2]">
@@ -947,7 +1047,7 @@
                 </div>
 
 <!--OfferDash-->
-                <div id="modal-panel-offerdash" class="modal-panel hidden p-6 md:p-10">
+                <div id="modal-panel-offerdash" class="modal-panel hidden">
                     <div class="relative mb-8 pb-4 pr-12">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-3 h-3 bg-white/70 rounded-full animate-pulse shadow-[0_0_10px_rgba(255,255,255,0.5)]">
@@ -959,12 +1059,7 @@
                             class="absolute top-0 right-0 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-transform hover:rotate-90">✕</button>
                     </div>
 
-                    <a href="https://offerdash-app.vercel.app/pages/overview.html?guest=1" target="_blank" rel="noopener noreferrer"
-                        class="group/link inline-flex items-center gap-2 text-xs font-mono text-gray-300 hover:text-white bg-white/5 hover:bg-white/15 px-4 py-2 rounded-full transition-colors mb-8 -mt-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white/70 group-hover/link:bg-white transition-colors"></span>
-                        <span class="lang-zh">查看 Vercel 部署</span><span class="lang-en">View on Vercel</span>
-                        <span class="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">↗</span>
-                    </a>
+                    <div class="mp-links"><a class="mp-link" href="https://offerdash-app.vercel.app/pages/overview.html?guest=1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lang-zh">線上 Demo</span><span class="lang-en">Live Demo</span><span class="mp-link-arrow" aria-hidden="true">↗</span></a><a class="mp-link" href="https://github.com/YOUR_GITHUB/offerdash" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub<span class="mp-link-arrow" aria-hidden="true">↗</span></a></div>
 
                     <div class="mb-10 space-y-4">
                         <p class="text-gray-300 text-lg leading-[2]">
@@ -1068,6 +1163,7 @@
             </div>
         </div>
     </div>
+    <script src="effects.js"></script>
 </body>
 
 </html>

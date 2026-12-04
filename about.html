@@ -4,7 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Personal Web</title>
+    <title>About | 倪咸民 Ni Hsien-Min</title>
+    <meta name="description" content="關於倪咸民（Ni Hsien-Min）：學經歷、研究方向與技術背景。">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="About | 倪咸民 Ni Hsien-Min">
+    <meta property="og:description" content="關於倪咸民（Ni Hsien-Min）：學經歷、研究方向與技術背景。">
+    <meta property="og:image" content="assets/大頭照.jpg">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -12,6 +20,7 @@
         rel="stylesheet">
     <link href="tailwind.css" rel="stylesheet">
     <link href="aos.css" rel="stylesheet">
+    <link href="effects.css" rel="stylesheet">
     <!-------------------------------------------------------------------------
     CSS
     ----------------------------------------------------------------------->
@@ -113,17 +122,6 @@
             opacity: 1;
         }
 
-        #modal-overlay>.glass-card {
-            transition: transform 0.25s ease, opacity 0.25s ease;
-            transform: scale(0.96);
-            opacity: 0;
-        }
-
-        #modal-overlay.modal-active>.glass-card {
-            transform: scale(1);
-            opacity: 1;
-        }
-
         .text-glow-white {
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
         }
@@ -165,6 +163,7 @@
         // 提早套用語言偏好，避免切換到英文時畫面先閃一下中文
         if (localStorage.getItem('site-lang') === 'en') {
             document.documentElement.classList.add('lang-mode-en');
+            document.documentElement.lang = 'en';
         }
     </script>
 </head>
@@ -182,13 +181,14 @@
     <nav class="fixed w-full z-50 p-6">
         <div class="max-w-6xl mx-auto glass-card rounded-2xl">
             <div class="flex justify-between items-center px-6 md:px-8 py-4">
-                <a href="index.html" class="font-mono text-lg md:text-xl tracking-widest text-white">Personal Web</a>
+                <a href="index.html" class="font-mono text-lg md:text-xl tracking-widest text-white">NI HSIEN-MIN</a>
                 <div
                     class="hidden md:flex items-center space-x-10 text-sm tracking-widest font-medium font-mono text-gray-400">
                     <a href="index.html" class="hover:text-white transition-colors">HOME</a>
                     <a href="about.html" class="text-white transition-colors">ABOUT</a>
                     <a href="index.html#work" class="hover:text-white transition-colors">PROJECTS</a>
                     <a href="index.html#contact" class="hover:text-white transition-colors">CONTACT</a>
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener" class="nav-resume" data-file>RESUME <span aria-hidden="true">↓</span></a>
                     <button onclick="toggleLang()" aria-label="Switch language"
                         class="lang-toggle-btn text-xs bg-white/5 hover:bg-white/15 hover:text-white transition-colors px-3 py-1.5 rounded-full">
                         <span class="lang-zh">EN</span><span class="lang-en">中文</span>
@@ -209,6 +209,7 @@
                 <a href="about.html" class="text-white transition-colors">ABOUT</a>
                 <a href="index.html#work" class="hover:text-white transition-colors">PROJECTS</a>
                 <a href="index.html#contact" class="hover:text-white transition-colors">CONTACT</a>
+                <a href="assets/resume.pdf" target="_blank" rel="noopener" class="hover:text-white transition-colors" data-file>RESUME ↓</a>
             </div>
         </div>
     </nav>
@@ -220,9 +221,12 @@
         <div class="flex flex-col md:flex-row items-center md:items-start gap-12 md:gap-16 mb-16">
 
             <div class="relative group shrink-0" data-aos="fade-right" data-aos-duration="1200">
+              <div class="avatar-float">
                 <div
                     class="absolute -inset-1 bg-white/20 rounded-[2rem] blur opacity-30 group-hover:opacity-50 transition duration-1000">
                 </div>
+                <div class="frame-corners"></div>
+                <div class="frame-ring"></div>
 
                 <div class="relative w-56 md:w-64 aspect-[3/4] rounded-[2rem] overflow-hidden glass-card">
                     <img src="./assets/大頭照2.jpg" alt="Profile" class="w-full h-full object-cover" width="256"
@@ -232,15 +236,16 @@
                         class="absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-transparent h-full w-full -translate-y-full animate-[scan_3s_linear_infinite]">
                     </div>
                 </div>
+              </div>
             </div>
 
             <div class="flex-1 text-center md:text-left" data-aos="fade-up" data-aos-duration="1000">
-                <h2 class="text-gray-500 font-mono tracking-[0.3em] mb-4">SYSTEM PROFILE</h2>
+                <h2 class="text-gray-500 font-mono tracking-[0.3em] mb-4 boot-caret">SYSTEM PROFILE</h2>
                 <h1 class="font-mono text-5xl md:text-7xl mb-8 leading-tight">
-                    About <span class="text-white text-glow-white">Me</span>
+                    <span data-scramble>About</span> <span class="text-white text-glow-white" data-scramble>Me</span>
                 </h1>
 
-                <div class="glass-card rounded-3xl p-8 md:p-10">
+                <div class="glass-card rounded-3xl p-8 md:p-10" data-spot>
                     <ul class="space-y-8">
                         <li class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
                             <span class="text-white font-bold shrink-0 sm:w-32"><span class="lang-zh">程式語言</span><span
@@ -279,7 +284,79 @@
         </div>
     </section>
 
-    <section class="pt-8 pb-32 px-6 max-w-6xl mx-auto">
+    <!-------------------------------------------------------------------------
+    論文發表
+    ----------------------------------------------------------------------->
+    <section id="publications" class="px-6 max-w-5xl mx-auto pt-8 pb-8">
+        <h3 class="font-display text-4xl mb-12 flex items-center gap-4" data-aos="fade-right">
+            <span class="h-line w-12 h-[2px] bg-white/40"></span> <span class="lang-zh">論文發表</span><span class="lang-en">Publications</span>
+        </h3>
+
+        <!-- 請確認論文正式標題、作者順序與會議全名 -->
+        <article class="pub-card glass-card" data-spot data-aos="fade-up">
+            <div class="pub-meta">
+                <span class="pub-badge"><i></i>POSTER · 2026</span>
+                <span class="pub-venue-short">IEEE QCE26</span>
+            </div>
+            <h4 class="pub-card-title">Breaking the Curse of Dimensionality: PCA-QUBO Hybrid Photo Mosaic Solver</h4>
+            <p class="pub-authors"><strong>Hsien-Min Ni</strong><span class="todo-text">, 〔共同作者 / Co-authors〕</span></p>
+            <p class="pub-venue">IEEE International Conference on Quantum Computing and Engineering (QCE26)</p>
+            <p class="pub-desc"><span class="lang-zh">結合 PCA 遞迴降維與量子啟發退火（Fujitsu Digital Annealer），將 35,000 選 3,200 的相片馬賽克配對問題拆解為硬體可求解的 QUBO 子問題，實現零重複的視覺還原。</span><span class="lang-en">Combines recursive PCA dimensionality reduction with quantum-inspired annealing (Fujitsu Digital Annealer) to decompose a 35,000-to-3,200 photo-mosaic assignment into hardware-solvable QUBO subproblems, achieving zero-repeat visual reconstruction.</span></p>
+            <div class="mp-links"><a class="mp-link" href="assets/poster.pdf" target="_blank" rel="noopener noreferrer" data-file><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span class="lang-zh">海報 PDF</span><span class="lang-en">Poster PDF</span><span class="mp-link-arrow" aria-hidden="true">↗</span></a><button type="button" class="mp-link" onclick="openModal('thesis')"><span class="lang-zh">研究詳情</span><span class="lang-en">Research Details</span><span class="mp-link-arrow" aria-hidden="true">→</span></button></div>
+        </article>
+    </section>
+
+    <!-------------------------------------------------------------------------
+    經歷時間軸（〔 〕內為待填內容）
+    ----------------------------------------------------------------------->
+    <section id="experience" class="px-6 max-w-5xl mx-auto pt-24 pb-8">
+        <h3 class="font-display text-4xl mb-12 flex items-center gap-4" data-aos="fade-right">
+            <span class="h-line w-12 h-[2px] bg-white/40"></span> <span class="lang-zh">經歷</span><span class="lang-en">Experience</span>
+        </h3>
+
+        <ol class="timeline" data-timeline>
+            <li class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-time"><span class="todo-text">20XX</span> — <span class="lang-zh">至今</span><span class="lang-en">Present</span></div>
+                <div class="tl-body">
+                    <h4><span class="lang-zh">碩士 · </span><span class="lang-en">M.S. · </span><span class="todo-text">〔學校 / 系所〕</span></h4>
+                    <p><span class="lang-zh">研究量子啟發式運算與組合最佳化；碩士論文提出 PCA-QUBO 混合式求解架構，以數位退火硬體求解大型相片馬賽克問題。</span><span class="lang-en">Research in quantum-inspired computing and combinatorial optimization; thesis proposes a hybrid PCA-QUBO solver that tackles large-scale photo mosaics on digital annealing hardware.</span></p>
+                    <div class="tl-tags"><span>QUBO</span><span>PCA</span><span>Digital Annealer</span><span>Python</span></div>
+                </div>
+            </li>
+            <li class="tl-item tl-highlight">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-time">2026</div>
+                <div class="tl-body">
+                    <h4><span class="lang-zh">論文入選 IEEE QCE26 海報發表</span><span class="lang-en">Poster Accepted at IEEE QCE26</span></h4>
+                    <p><span class="lang-zh">PCA-QUBO 相片馬賽克研究入選 IEEE 國際量子運算會議。</span><span class="lang-en">PCA-QUBO photo mosaic research accepted at the IEEE International Conference on Quantum Computing and Engineering.</span></p>
+                </div>
+            </li>
+            <li class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-time"><span class="todo-text">20XX</span></div>
+                <div class="tl-body">
+                    <h4><span class="todo-text">〔實習 / 研究助理 / 競賽名稱〕</span></h4>
+                    <p><span class="todo-text">〔一到兩句說明負責內容與成果，盡量附上數字〕</span></p>
+                </div>
+            </li>
+            <li class="tl-item">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-time"><span class="todo-text">20XX — 20XX</span></div>
+                <div class="tl-body">
+                    <h4><span class="lang-zh">學士 · </span><span class="lang-en">B.S. · </span><span class="todo-text">〔學校 / 系所〕</span></h4>
+                    <p><span class="todo-text">〔專題、修課重點或社團經歷〕</span></p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+
+    <section class="pt-16 pb-32 px-6 max-w-6xl mx-auto">
+        <h3 class="font-display text-4xl mb-16 flex items-center gap-4" data-aos="fade-right">
+            <span class="h-line w-12 h-[2px] bg-white/40"></span> <span class="lang-zh">研究與專題</span><span class="lang-en">Research &amp; Projects</span>
+        </h3>
+
         <div class="grid md:grid-cols-2 gap-10">
             <div class="glass-card rounded-3xl p-8 cursor-pointer group relative overflow-hidden"
                 onclick="openModal('fishvisid')" data-aos="zoom-in-up" data-aos-delay="200">
@@ -288,13 +365,13 @@
                     class="absolute inset-0 bg-white/0 group-hover:bg-white/[0.04] rounded-3xl transition-all duration-500">
                 </div>
 
-                <div class="aspect-video bg-black/40 rounded-xl mb-6 flex items-center justify-center overflow-hidden">
-                    <div
-                        class="w-full h-full bg-gradient-to-tr from-white/10 to-transparent group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
-                        <span
-                            class="text-gray-400 font-mono tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">VIEW
-                            SYSTEM</span>
+                <div class="aspect-video bg-black/40 rounded-xl mb-6 overflow-hidden relative">
+                    <div class="viz-scan group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                        <div class="frame-corners"></div>
+                        <div class="viz-scan-line"></div>
+                        <div class="viz-label">SPECIES&nbsp;ID</div>
                     </div>
+                    <div class="viz-hover">VIEW SYSTEM</div>
                 </div>
 
                 <h4 class="font-display text-2xl mb-3 text-white leading-[2]">
@@ -327,13 +404,10 @@
                     class="absolute inset-0 bg-white/0 group-hover:bg-white/[0.04] rounded-3xl transition-all duration-500">
                 </div>
 
-                <div class="aspect-video bg-black/40 rounded-xl mb-6 flex items-center justify-center overflow-hidden">
-                    <div
-                        class="w-full h-full bg-gradient-to-tr from-white/10 to-transparent group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
-                        <span
-                            class="text-gray-400 font-mono tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">VIEW
-                            SYSTEM</span>
-                    </div>
+                <div class="aspect-video bg-black/40 rounded-xl mb-6 overflow-hidden relative">
+                    <div class="viz-mosaic group-hover:scale-105 transition-transform duration-500" data-mosaic
+                        aria-hidden="true"></div>
+                    <div class="viz-hover">VIEW SYSTEM</div>
                 </div>
 
                 <h4 class="font-display text-2xl mb-3 text-white leading-[2]">
@@ -361,18 +435,18 @@
 
         <div class="mt-16 flex flex-col md:flex-row gap-6" data-aos="fade-up" data-aos-delay="500">
             <a href="index.html#work"
-                class="bg-white hover:bg-gray-200 text-black font-bold py-4 px-10 rounded-full transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] text-center">
+                class="magnetic bg-white hover:bg-gray-200 text-black font-bold py-4 px-10 rounded-full transition-all shadow-[0_0_15px_rgba(255,255,255,0.15)] text-center">
                 <span class="lang-zh">查看我的專案</span><span class="lang-en">View My Projects</span>
             </a>
             <a href="index.html#contact"
-                class="bg-white/10 hover:bg-white/20 py-4 px-10 rounded-full transition-all backdrop-blur-md text-center">
+                class="magnetic bg-white/10 hover:bg-white/20 py-4 px-10 rounded-full transition-all backdrop-blur-md text-center">
                 <span class="lang-zh">聯繫我</span><span class="lang-en">Contact Me</span>
             </a>
         </div>
     </section>
 
     <footer class="py-10 text-center text-gray-600 text-xs tracking-widest uppercase">
-        &copy; 2026 Developed with ♥ by You.
+        &copy; 2026 Ni Hsien-Min · 倪咸民
     </footer>
 
     <script src="aos.js"></script>
@@ -398,6 +472,7 @@
 
         function applyLang(lang) {
             document.documentElement.classList.toggle('lang-mode-en', lang === 'en');
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
             localStorage.setItem('site-lang', lang);
         }
 
@@ -408,8 +483,11 @@
     </script>
 
     <script>
+        let lastFocus = null;
+
         function openModal(id) {
             const modal = document.getElementById('modal-overlay');
+            lastFocus = document.activeElement;
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
 
@@ -419,24 +497,59 @@
 
             void modal.offsetWidth; // 強制重繪，確保動畫從初始狀態開始
             modal.classList.add('modal-active');
+
+            const closeBtn = target && target.querySelector('button');
+            if (closeBtn) closeBtn.focus({ preventScroll: true });
         }
 
         function closeModal() {
             const modal = document.getElementById('modal-overlay');
+            if (modal.classList.contains('hidden')) return;
             modal.classList.remove('modal-active');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = '';
 
             setTimeout(() => {
                 modal.classList.add('hidden');
             }, 250);
+
+            if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         }
 
-        window.onclick = function (event) {
+        window.addEventListener('click', function (event) {
+            if (event.target === document.getElementById('modal-overlay')) closeModal();
+        });
+
+        // Esc 關閉；Tab 鍵焦點鎖在彈窗內
+        document.addEventListener('keydown', function (e) {
             const modal = document.getElementById('modal-overlay');
-            if (event.target == modal) {
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') {
                 closeModal();
+            } else if (e.key === 'Tab') {
+                const items = [...modal.querySelectorAll('a[href], button')].filter(el => el.offsetParent !== null);
+                if (!items.length) return;
+                const first = items[0], last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
-        }
+        });
+
+        // 卡片可用鍵盤（Tab + Enter / 空白鍵）開啟
+        document.querySelectorAll('[onclick^="openModal"]').forEach(card => {
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modal-overlay');
+            if (!modal) return;
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.querySelectorAll('button[onclick="closeModal()"]').forEach(b => b.setAttribute('aria-label', 'Close'));
+        });
     </script>
 
     <!-------------------------------------------------------------------------
@@ -450,7 +563,7 @@
 
                 <div class="h-1 w-full bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
 
-                <div id="modal-panel-fishvisid" class="modal-panel hidden p-6 md:p-10">
+                <div id="modal-panel-fishvisid" class="modal-panel hidden">
                     <div class="relative mb-8 pb-4 pr-12">
                         <div class="flex items-center gap-3 min-w-0">
                             <div
@@ -462,6 +575,9 @@
                         <button onclick="closeModal()"
                             class="absolute top-0 right-0 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-transform hover:rotate-90">✕</button>
                     </div>
+
+                    <div class="mp-links"><a class="mp-link" href="https://github.com/YOUR_GITHUB/fishvisid" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub<span class="mp-link-arrow" aria-hidden="true">↗</span></a></div>
+
 
                     <div class="mb-10 space-y-4">
                         <p class="text-gray-300 text-lg leading-[2]">
@@ -558,7 +674,7 @@
                     </div>
                 </div>
 
-                <div id="modal-panel-thesis" class="modal-panel hidden p-6 md:p-10">
+                <div id="modal-panel-thesis" class="modal-panel hidden">
                     <div class="relative mb-8 pb-4 pr-12">
                         <div class="flex items-center gap-3 min-w-0">
                             <div
@@ -570,6 +686,9 @@
                         <button onclick="closeModal()"
                             class="absolute top-0 right-0 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white transition-transform hover:rotate-90">✕</button>
                     </div>
+
+                    <div class="mp-links"><a class="mp-link" href="assets/poster.pdf" target="_blank" rel="noopener noreferrer" data-file><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span class="lang-zh">海報 PDF</span><span class="lang-en">Poster PDF</span><span class="mp-link-arrow" aria-hidden="true">↗</span></a></div>
+
 
                     <div class="mb-10 space-y-4">
                         <p class="text-gray-300 text-lg leading-[2]">
@@ -678,6 +797,7 @@
             </div>
         </div>
     </div>
+    <script src="effects.js"></script>
 </body>
 
 </html>
