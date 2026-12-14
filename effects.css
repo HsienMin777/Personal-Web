@@ -1,3 +1,31 @@
+/* ===== 全站字體：英文 Space Grotesk、中文 Noto Sans TC，唯一的字體設定來源 ===== */
+:root {
+    --font-sans: 'Space Grotesk', 'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html,
+body,
+.font-sans,
+.font-mono,
+.font-display,
+code,
+kbd,
+samp,
+pre {
+    font-family: var(--font-sans);
+}
+
+/* 原本等寬字體的標籤與數字：保留等寬數字讓欄位對齊 */
+.font-mono {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 標題：原本是 Playfair Display，改用同一字體的中等字重 */
+.font-display {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
 /* =========================================================================
    共用動態效果（index.html / about.html）
    全部為黑白單色；手機與「減少動態效果」設定下會自動降級
@@ -334,7 +362,7 @@ a:hover .shimmer-text {
     border-radius: 50%;
     background: #0A0A0A;
     border: 1px solid rgba(255, 255, 255, 0.22);
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     font-weight: 500;
     color: #fff;
@@ -416,7 +444,7 @@ a:hover .shimmer-text {
     right: 0;
     bottom: 10%;
     text-align: center;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.3em;
     color: rgba(255, 255, 255, 0.5);
@@ -453,7 +481,7 @@ a:hover .shimmer-text {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-sans);
     letter-spacing: 0.3em;
     font-size: 0.85rem;
     color: #fff;
@@ -616,7 +644,7 @@ a:hover .shimmer-text {
     align-items: center;
     gap: 14px;
     margin: 0 0 18px;
-    font-family: 'Space Grotesk', ui-monospace, monospace;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 500;
     letter-spacing: 0.22em;
@@ -676,7 +704,7 @@ a:hover .shimmer-text {
     content: counter(hl, decimal-leading-zero);
     display: block;
     margin-bottom: 12px;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     letter-spacing: 0.1em;
     color: #5f5f5f;
@@ -786,7 +814,7 @@ a:hover .shimmer-text {
 }
 
 .mp-next-t {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.1rem, 2.4vw, 1.5rem);
     color: #fff;
     transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
@@ -961,7 +989,7 @@ a:hover .shimmer-text {
     padding: 5px 12px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     letter-spacing: 0.14em;
     color: #fff;
@@ -1008,7 +1036,7 @@ a:hover .shimmer-text {
 }
 
 .pub-banner-t {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: clamp(1rem, 2vw, 1.3rem);
     color: #fff;
 }
@@ -1058,14 +1086,14 @@ a:hover .shimmer-text {
     align-items: center;
     gap: 14px;
     margin-bottom: 18px;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     color: #8f8f8f;
 }
 
 .pub-card-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.35rem, 3vw, 2rem);
     line-height: 1.35;
     color: #fff;
@@ -1162,7 +1190,7 @@ a:hover .shimmer-text {
 }
 
 .tl-time {
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-sans);
     font-size: 0.78rem;
     letter-spacing: 0.12em;
     color: #7c7c7c;
@@ -1198,7 +1226,7 @@ a:hover .shimmer-text {
 }
 
 .tl-tags span {
-    font-family: ui-monospace, monospace;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     padding: 3px 10px;
     border-radius: 6px;
