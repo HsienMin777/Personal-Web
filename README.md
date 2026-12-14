@@ -32,8 +32,11 @@
 ├── aos.css / aos.js          捲動動畫函式庫
 ├── assets/                   大頭照、履歷與海報 PDF
 ├── Video/                    專案 demo 影片與封面
-└── .tools/                   Tailwind 編譯設定與檢查腳本
+├── .tools/                   Tailwind 編譯設定與檢查腳本
+└── projects/                 各專案原始碼（僅本機，不納入版本控制、不部署）
 ```
+
+`projects/` 底下的每個專案都是獨立的 git repo；用 VS Code 開啟 `Portfolio.code-workspace` 可同時開啟網站與所有專案。
 
 ## 本機預覽
 

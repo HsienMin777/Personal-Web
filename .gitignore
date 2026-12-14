@@ -9,3 +9,7 @@ _archive/
 Thumbs.db
 desktop.ini
 .vscode/
+
+# 各專案原始碼（各自有獨立 git repo，含 .env 金鑰，不上傳、不部署）
+projects/
+Portfolio.code-workspace

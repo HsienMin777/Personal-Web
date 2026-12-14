@@ -1,0 +1,5 @@
+# 只部署網站本身，不上傳本機專案原始碼與金鑰
+projects/
+_archive/
+.tools/
+Portfolio.code-workspace
